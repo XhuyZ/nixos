@@ -31,3 +31,6 @@ sudo ip addr add 192.168.1.50/24 dev enp1s0
 sudo ip route add default via 192.168.1.1
 ## BUILD CLOUD qemuImage
 nix build .#nixosConfigurations.vps.config.system.build.qemuImage
+nix build .#nixosConfigurations.vps.config.system.build.qemuImage \
+  --out-link result-qemu \
+  -L
