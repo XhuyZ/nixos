@@ -8,21 +8,6 @@ cd ~
 cd nixos
 sudo nixos-install --flake .#machine
 
-STEP 4 — Storage RAID (IMPORTANT)
-
-👉 làm sau khi system đã boot
-
-sudo wipefs -a /dev/sd[a-d]
-
-sudo mkfs.btrfs -f -d raid1 -m raid1 \
-  /dev/sda /dev/sdb /dev/sdc /dev/sdd
-
-	sudo mkdir -p /mnt/storage
-
-	sudo mount /dev/sda /mnt/storage
-	df -h /mnt/storage
-	osudo btrfs filesystem show
-
 
 	systemd-tty-ask-password-agent
 	cryptsetup-askpass
@@ -34,3 +19,23 @@ nix build .#nixosConfigurations.vps.config.system.build.qemuImage
 nix build .#nixosConfigurations.vps.config.system.build.qemuImage \
   --out-link result-qemu \
   -L
+	# AWS EC2
+nixos-rebuild build-image --flake .#vps --image-variant amazon
+
+# Azure
+nixos-rebuild build-image --flake .#vps --image-variant azure
+
+# Google Cloud
+nixos-rebuild build-image --flake .#vps --image-variant gce
+
+# DigitalOcean
+nixos-rebuild build-image --flake .#vps --image-variant do
+
+# VMware
+nixos-rebuild build-image --flake .#vps --image-variant vmware
+
+# OpenStack
+nixos-rebuild build-image --flake .#vps --image-variant openstack
+
+# Raw disk
+nixos-rebuild build-image --flake .#vps --image-variant raw
