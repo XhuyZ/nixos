@@ -6,7 +6,7 @@
 }:
 with lib;
 let
-  cfg = config.systemd.qemu;
+  cfg = config.systemd.cockpit;
 in
 {
   options.systemd.cockpit.enable = mkEnableOption "enable cockpit";
@@ -32,7 +32,7 @@ in
       settings = {
         WebService = {
           # AllowUnencrypted = true; # 2026-08-04: Not needed anymore?
-          Origins = lib.mkForce "http://localhost:9090 https://cockpit.lab";
+          Origins = lib.mkForce "http://localhost:9091 https://cockpit.lab";
         };
       };
     };
