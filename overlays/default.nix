@@ -3,14 +3,9 @@
   additions = final: _prev: import ../../pkgs { pkgs = final; };
 
   modifications = final: prev: {
-    unstable = import inputs.nixpkgs-unstable {
-      system = prev.stdenv.hostPlatform.system;
-      config.allowUnfree = true;
-    };
-
-    cloud-hypervisor = final.unstable.cloud-hypervisor;
+    cloud-hypervisor =
+      inputs.nixpkgs-unstable.legacyPackages.${prev.stdenv.hostPlatform.system}.cloud-hypervisor;
   };
-
   stable-packages = final: _prev: {
     stable = import inputs.nixpkgs {
       system = final.stdenv.hostPlatform.system;
