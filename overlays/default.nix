@@ -5,6 +5,7 @@
 
   # Overlay for modifications to existing packages
   modifications = final: prev: {
+    cloud-hypervisor = final.unstable.cloud-hypervisor;
   };
 
   # Stable package set
