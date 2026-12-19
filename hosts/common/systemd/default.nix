@@ -28,5 +28,6 @@
     ./network-lydra/default.nix
     ./uptime-kuma/default.nix
     ./cockpit/default.nix
+    ./rustdesk/default.nix
   ];
 }

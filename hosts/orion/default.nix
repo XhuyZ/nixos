@@ -19,6 +19,7 @@
     podman.enable = true;
     incus.enable = true;
     cockpit.enable = true;
+    rustdesk.enable = true;
     #ok
     grafana.enable = false;
     prometheus.enable = true;
