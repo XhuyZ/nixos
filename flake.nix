@@ -56,7 +56,8 @@
       packages = forAllSystems (system: import ./pkgs nixpkgs.legacyPackages.${system});
 
       overlays = import ./hosts/overlays { inherit inputs; };
-      checks = builtins.mapAttrs (system: deployLib: deployLib.deployChecks self.deploy) deploy-rs.lib;
+      # checks = builtins.mapAttrs (system: deployLib: deployLib.deployChecks self.deploy) deploy-rs.lib;
+      checks = forAllSystems (system: deploy-rs.lib.${system}.deployChecks self.deploy);
       nixosConfigurations = {
         # Homelab
         orion = nixpkgs.lib.nixosSystem {
@@ -118,7 +119,7 @@
         };
       };
       deploy.nodes.orion = {
-        hostname = "10.10.30.10";
+        hostname = "10.10.30.35";
         profiles.system = {
           user = "root";
           sshUser = "xhuyz";
