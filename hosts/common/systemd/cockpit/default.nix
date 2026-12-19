@@ -32,7 +32,7 @@ in
       settings = {
         WebService = {
           # AllowUnencrypted = true; # 2026-08-04: Not needed anymore?
-          Origins = lib.mkForce "http://localhost:9091 https://cockpit.lab";
+          Origins = lib.mkForce "http://10.10.30.35:9091 https://cockpit.lab";
         };
       };
     };
