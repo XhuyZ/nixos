@@ -23,7 +23,7 @@ in
     networking.interfaces.enp1s0 = {
       ipv4.addresses = [
         {
-          address = "10.10.30.10";
+          address = "10.10.30.35";
           prefixLength = 24;
         }
       ];

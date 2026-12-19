@@ -7,7 +7,6 @@
     ./firefox/default.nix
     ./kdenlive/default.nix
     ./media/default.nix
-    ./nixcord/default.nix
     ./obs/default.nix
     ./office/default.nix
     ./qutebrowser/default.nix

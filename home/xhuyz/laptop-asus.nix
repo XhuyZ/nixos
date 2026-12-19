@@ -48,7 +48,6 @@
     #   media.enable = true;
     #   qutebrowser.enable = true;
     #   zen-browser.enable = true;
-    #   nixcord.enable = true;
     #   redisinsight.enable = false;
     #   chrome.enable = true;
     #   firefox.enable = true;
