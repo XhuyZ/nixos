@@ -102,6 +102,8 @@
   nixpkgs.config.allowUnfree = true;
   nixpkgs.config.permittedInsecurePackages = [
     "gradle-7.6.6"
+    "cloud-hypervisor-53.1"
+
   ];
   ## --- System packages ---
   environment.systemPackages = with pkgs; [
