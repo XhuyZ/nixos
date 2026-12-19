@@ -115,6 +115,7 @@
   ];
   ## --- System packages ---
   environment.systemPackages = with pkgs; [
+    rustdesk-flutter
     inputs.my-nixvim.packages.${stdenv.hostPlatform.system}.default
     inputs.agenix.packages.${stdenv.hostPlatform.system}.default
     git
