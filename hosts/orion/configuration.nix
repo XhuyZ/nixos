@@ -48,7 +48,15 @@
     LC_TIME = "vi_VN";
   };
 
-  ## --- GUI: GNOME Desktop --
+  ## --- GUI: xfce Desktop --
+  services.xserver = {
+    enable = true;
+    desktopManager = {
+      xterm.enable = false;
+      xfce.enable = true;
+    };
+  };
+  services.displayManager.defaultSession = "xfce";
   services.xserver.xkb = {
     layout = "us";
     variant = "";
