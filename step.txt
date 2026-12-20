@@ -39,3 +39,5 @@ nixos-rebuild build-image --flake .#vps --image-variant openstack
 
 # Raw disk
 nixos-rebuild build-image --flake .#vps --image-variant raw
+#Post insstall script
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/tools/pve/post-pve-install.sh)"
