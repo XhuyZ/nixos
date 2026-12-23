@@ -67,10 +67,6 @@
   systemd.targets.suspend.enable = false;
   systemd.targets.hibernate.enable = false;
   systemd.targets.hybrid-sleep.enable = false;
-  systemd.wireguard = {
-    enable = true;
-    endpoint = "hmw0bgbvy3f.sn.mynetname.net";
-  };
 
   ## --- Printing ---
   # services.printing.enable = true;

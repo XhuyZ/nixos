@@ -83,7 +83,7 @@
   systemd.targets.hybrid-sleep.enable = false;
   systemd.wireguard = {
     enable = true;
-    endpoint = "xxxxxxxxxxxx.sn.mynetname.net";
+    endpoint = "hmw0bgbvy3f.sn.mynetname.net";
   };
 
   ## --- Printing ---
