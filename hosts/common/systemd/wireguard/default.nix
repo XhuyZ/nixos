@@ -12,26 +12,17 @@ in
   options.systemd.wireguard = {
     enable = mkEnableOption "enable wireguard";
 
-    privateKeyFile = mkOption {
-      type = types.str;
-      default = "";
-      description = "WireGuard private key file";
-    };
-
     endpoint = mkOption {
       type = types.str;
       default = "";
-      description = "MikroTik public IP or DDNS endpoint";
     };
   };
 
   config = mkIf cfg.enable {
     networking.wg-quick.interfaces.wg-home = {
-      address = [
-        "10.10.99.2/32"
-      ];
+      address = [ "10.10.99.2/32" ];
 
-      privateKeyFile = cfg.privateKeyFile;
+      privateKeyFile = "/etc/wireguard/wg-home.key";
 
       peers = [
         {
