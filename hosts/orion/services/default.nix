@@ -7,5 +7,6 @@
     # ./virtualisation.nix
     # ./traefik.nix
     # ./cliphist.nix
+    ./containers
   ];
 }
