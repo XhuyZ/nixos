@@ -19,6 +19,10 @@ in
   };
 
   config = mkIf cfg.enable {
+    systemd.wireguard = {
+      enable = true;
+      endpoint = "hmw0bgbvy3f.sn.mynetname.net";
+    };
     networking.wg-quick.interfaces.wg-home = {
       address = [ "10.10.99.2/32" ];
 
