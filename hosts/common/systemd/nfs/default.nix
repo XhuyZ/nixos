@@ -12,34 +12,14 @@ let
 
 in
 {
-  options.systemd.nfs = {
-    enable = mkEnableOption "enable NFS server";
-
-    exportPath = mkOption {
-      type = types.str;
-      default = "/export/proxmox";
-      description = "NFS export directory";
-    };
-
-    allowedClients = mkOption {
-      type = types.listOf types.str;
-      default = [
-        "10.10.30.10"
-        "10.10.30.20"
-        "10.10.30.30"
-      ];
-      description = "Allowed NFS clients";
-    };
-  };
+  options.systemd.nfs.enable = mkEnableOption "enable NFS server";
 
   config = mkIf cfg.enable {
     services.nfs.server = {
       enable = true;
 
       exports = ''
-        ${cfg.exportPath} ${
-          concatMapStringsSep " " (ip: "${ip}(rw,sync,no_subtree_check)") cfg.allowedClients
-        }
+        /export/proxmox 10.10.30.10(rw,sync,no_subtree_check) 10.10.30.20(rw,sync,no_subtree_check) 10.10.30.30(rw,sync,no_subtree_check)
       '';
     };
 
@@ -48,7 +28,12 @@ in
     ];
 
     systemd.tmpfiles.rules = [
-      "d ${cfg.exportPath} 0770 root root - -"
+      "d /export/proxmox 0755 root root - -"
+      "d /export/proxmox/images 0775 root root - -"
+      "d /export/proxmox/template 0775 root root - -"
+      "d /export/proxmox/template/iso 0775 root root - -"
+      "d /export/proxmox/dump 0775 root root - -"
+      "d /export/proxmox/snippets 0775 root root - -"
     ];
   };
 }
