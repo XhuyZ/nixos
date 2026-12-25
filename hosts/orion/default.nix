@@ -25,7 +25,7 @@
     grafana.enable = false;
     prometheus.enable = true;
     n8n.enable = false;
-    wireguard.enable = true;
+    wireguard.enable = false;
     traefik.enable = false;
     pihole.enable = false;
     glance.enable = false;
