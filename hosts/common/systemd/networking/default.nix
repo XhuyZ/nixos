@@ -56,17 +56,42 @@ in
     # networking.networkmanager.dns = "none";
     networking.networkmanager.enable = true;
     ## --- Firewall ---
-    networking.firewall.allowedTCPPorts = [
-      # Http
-      80
-      # Udp
-      53
-      # ssh
-      22
-      443
-    ];
-    networking.firewall.allowedUDPPorts = [
-      53
-    ];
+    networking.firewall = {
+      allowedTCPPorts = [
+        # HTTP / DNS
+        80
+        53
+
+        # SSH
+        22
+
+        # Open WebUI
+        11111
+
+        # Prometheus
+        9090
+
+        # Grafana
+        3000
+
+        # n8n
+        5678
+
+        # PostgreSQL
+        5432
+
+        # NFS / RPC
+        111
+        2049
+        20048
+      ];
+
+      allowedUDPPorts = [
+        # RPC / NFS
+        111
+        20048
+      ];
+    };
+
   };
 }
