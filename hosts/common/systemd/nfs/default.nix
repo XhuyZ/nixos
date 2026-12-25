@@ -19,7 +19,7 @@ in
       enable = true;
 
       exports = ''
-        /export/proxmox 10.10.30.10(rw,sync,no_subtree_check) 10.10.30.20(rw,sync,no_subtree_check) 10.10.30.30(rw,sync,no_subtree_check)
+        /export/proxmox 10.10.30.10(rw,sync,no_subtree_check,no_root_squash) 10.10.30.20(rw,sync,no_subtree_check,no_root_squash) 10.10.30.30(rw,sync,no_subtree_check,no_root_squash)
       '';
     };
 
