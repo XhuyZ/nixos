@@ -29,5 +29,6 @@
     ./uptime-kuma/default.nix
     ./cockpit/default.nix
     ./rustdesk/default.nix
+    ./nfs/default.nix
   ];
 }

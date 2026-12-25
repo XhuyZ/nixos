@@ -20,6 +20,7 @@
     incus.enable = true;
     cockpit.enable = true;
     rustdesk.enable = true;
+    nfs.enable = true;
     #ok
     grafana.enable = false;
     prometheus.enable = true;
