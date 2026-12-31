@@ -14,6 +14,9 @@ in
   config = mkIf cfg.enable {
     networking.nftables.enable = true;
 
+    networking.firewall.interfaces.br-vlan30 = {
+      allowedTCPPorts = [ 8443 ];
+    };
     networking.firewall.interfaces.incusbr0 = {
       allowedUDPPorts = [
         53
@@ -26,6 +29,9 @@ in
       package = pkgs.incus;
       ui.enable = true;
       preseed = {
+        config = {
+          "core.https_address" = "10.10.30.35:8443";
+        };
         networks = [
           {
             name = "incusbr0";
